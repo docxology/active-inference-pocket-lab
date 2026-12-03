@@ -1,6 +1,8 @@
 # **tests**/
 
-Unit and integration tests for Spin. Run `npm test` for live counts; strategy and per-file inventory live in [docs/testing.md](../../docs/testing.md).
+Unit and integration tests for Spin. Run `npm test` for live counts. See the
+[testing guide](../../docs/testing.md) for the release gate, browser checks,
+and selected unit and integration checks.
 
 ## Layout
 
@@ -19,7 +21,6 @@ __tests__/
 ```bash
 npm test              # All tests
 npm run test:watch    # Watch mode
-npm run test:coverage # Coverage report
 ```
 
 ## Adding tests

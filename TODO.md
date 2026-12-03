@@ -1,7 +1,7 @@
 # TODO.md — canonical backlog
 
-Single source of truth for open work in this repo. The TODO checklist in
-[README.md](README.md) is a historical record; do not add new items there.
+This file tracks open work for Spin. The [project README](README.md) links here
+and provides entry points for running the lab and reading the manuscript.
 
 Legend: Minor = doc/link hygiene; Medium = accuracy or orientation debt;
 Major = needs a decision or significant work.
