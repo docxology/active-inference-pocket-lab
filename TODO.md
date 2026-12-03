@@ -48,11 +48,11 @@ Major = needs a decision or significant work.
   Acceptance: add threshold and Hearth-integration regressions; run `./run.sh test -- src/__tests__/data/badges.test.jsx && ./run.sh browser -- --grep "Hearth badges"` from the repo root, expecting every current badge case and the Hearth integration case to pass in both browser projects.
   Dependencies/constraints: none; preserve the live fifteen-badge UX rather than silently replacing it with the currently unused ten-badge set.
 
-- [ ] WFZ-20261110-03 — P2: Align deployment and configuration documentation with the actual tested runtime and build.
-  Evidence: `.node-version:1` pins Node `26.13.0` and `.github/workflows/verify.yml:15` uses it, while `netlify.toml:6` deploys Node `24` and `docs/configuration.md:141` claims both CI and Netlify use 24. The same document omits `offlineBundle` at `docs/configuration.md:8-20` versus `vite.config.js:7-28,33`, gives the wrong format command at `docs/configuration.md:45` versus `package.json:11`, and says KaTeX `^0.16` at `docs/configuration.md:77` versus `^0.19.0` at `package.json:26`.
-  Outcome: set Netlify `NODE_VERSION` from current `24` to target `26.13.0`, matching the existing CI pin, and update the configuration examples/tables to the current Vite offline plugin, Prettier script, and KaTeX range.
-  Acceptance: run `node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const pin=fs.readFileSync(".node-version","utf8").trim(); assert.equal(pin,"26.13.0"); assert.match(fs.readFileSync("netlify.toml","utf8"),/NODE_VERSION = "26\.13\.0"/); const docs=fs.readFileSync("docs/configuration.md","utf8"); for (const text of ["offlineBundle", pin, "prettier --write \\"src/**/*.{js,jsx,css,md}\\"", "katex | ^0.19.0"]) assert.ok(docs.includes(text), text);' && ./run.sh verify`, expecting the assertions and release gate to exit zero.
-  Dependencies/constraints: confirm Netlify accepts the already-selected Node 26.13.0 when applying the deployment change; no dependency upgrade or engine-range change is requested.
+- [ ] WFZ-20261110-03 — P2 — Confirm the shared Node.js pin in the Netlify build.
+  GitHub Actions and the repository's Netlify build read [`.node-version`](.node-version).
+  Check that a Netlify deploy preview reports the recorded Node.js version
+  and completes `./run.sh verify`. Record the Chromium verification for
+  the change.
 
 - [ ] WFZ-20261110-04 — P3: Replace the stale generated placeholder for implemented shared learning utilities.
   Evidence: `src/modules/shared/README.md:1-4` still says “Status: SKELETON” and “fleet pass in progress,” although the directory contains production `useStreamProgress.js`, `useLearningPosition.js`, `GlossaryTermsLine.jsx`, and `getCoreRetrievalBeat.jsx`.
