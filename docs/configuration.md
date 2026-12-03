@@ -3,9 +3,12 @@
 ## Runtime and scripts
 
 Use the Node.js version in [`.node-version`](../.node-version) to match
-[GitHub Actions](../.github/workflows/verify.yml). The orchestrator accepts
-Node 20.19+ in the 20 line, 22.12+ in the 22 line, and major versions 24 and
-later. The [Netlify build environment](../netlify.toml) selects Node 24.
+[GitHub Actions](../.github/workflows/verify.yml) and the
+[Netlify build](../netlify.toml). Netlify reads the version file from the
+build base, which defaults to the repository root. The pinned release is
+the tested runtime for the release gate. The lockfile requires at least
+Node 22.13.0 within the Node 22 line.
+
 [`package.json`](../package.json) declares package ranges, including KaTeX
 `^0.19.0`. `npm ci` installs the locked versions.
 

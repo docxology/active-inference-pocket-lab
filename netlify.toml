@@ -2,9 +2,6 @@
   command = "./run.sh verify"
   publish = "dist"
 
-[build.environment]
-  NODE_VERSION = "24"
-
 [[redirects]]
   from = "/*"
   to = "/index.html"
