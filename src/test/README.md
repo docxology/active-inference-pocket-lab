@@ -28,7 +28,6 @@ test: {
 ```bash
 npm test              # Single run
 npm run test:watch    # Watch mode
-npm run test:coverage # With coverage report
 ```
 
 ## Test Policy

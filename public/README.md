@@ -1,16 +1,16 @@
-# public/
+# Public assets
 
-Static assets served by Vite at the root URL.
+Vite serves these files from the site root. The production build copies static
+assets to `dist/` and generates the deployed service worker from its source.
 
-## Files
-
-| File | Description |
+| File | Purpose |
 | --- | --- |
-| `spin-icon.svg` | Spin logo: concentric orbit rings with colored dots (Pulse red, Vision purple, Core teal, Hearth amber) |
+| [`spin-icon.svg`](spin-icon.svg) | Logo used as the favicon, touch icon, and PWA icon. |
+| [`favicon.svg`](favicon.svg) and [`icons.svg`](icons.svg) | Additional static SVG assets. |
+| [`manifest.webmanifest`](manifest.webmanifest) | Controls PWA installation and names the app icon. |
+| [`_redirects`](_redirects) | Routes Netlify deep links to the app shell. |
+| [`sw.js`](sw.js) | Source for the service worker served at `/sw.js`. |
 
-## Usage
-
-Files in `public/` are served as-is without processing. Reference them with absolute paths:
-```html
-<link rel="icon" href="/spin-icon.svg" />
-```
+The [Vite build](../vite.config.js) writes `dist/sw.js` with a bundle-specific
+cache version and precache list. See the [configuration guide](../docs/configuration.md#production-build-and-hosting)
+for offline behavior and deployment.
