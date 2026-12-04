@@ -1,0 +1,116 @@
+name: Qualify Pocket Lab lock candidate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: >-
+      github.repository == 'docxology/active-inference-pocket-lab' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'qualification/pocket-lab-cross-spawn-7-1-2-pr' &&
+      github.event.pull_request.draft
+    name: Verify candidate on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      EXPECTED_TREE: 81660cd79c72ffc6c459ad44a26f66797217c739
+      EXPECTED_MANIFEST: 438fc2684165ae8f275dea2d49f51d405e2c080f5e743179df6831148c83e09b
+      EXPECTED_LOCK: 352a5abf5a612546a7e24f7b4007a04bf0c44e7b8bb3ca560197b5e2f05e20b0
+      NPM_CONFIG_ENGINE_STRICT: 'true'
+      NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Recover and verify the production candidate tree
+        env:
+          POCKET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $head = git rev-parse HEAD
+          if ($head -cne $env:POCKET_PR_HEAD) {
+            throw "Expected PR head $env:POCKET_PR_HEAD, observed $head"
+          }
+          Write-Host "Exact PR head $head"
+          git rm --cached -- .github/workflows/qualify-pocket-lab-lock.yml
+          $tree = git write-tree
+          if ($tree -cne $env:EXPECTED_TREE) {
+            throw "Expected candidate tree $env:EXPECTED_TREE, observed $tree"
+          }
+          $archive = Join-Path $env:RUNNER_TEMP 'pocket-lab-candidate.tar'
+          $candidate = Join-Path $env:RUNNER_TEMP 'pocket-lab-candidate'
+          git archive --format=tar --output="$archive" "$tree"
+          New-Item -ItemType Directory -Path $candidate | Out-Null
+          tar -xf "$archive" -C "$candidate"
+          Set-Location $candidate
+          if ((Get-FileHash package.json -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:EXPECTED_MANIFEST) {
+            throw 'The package manifest does not match the signed baseline.'
+          }
+          if ((Get-FileHash package-lock.json -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:EXPECTED_LOCK) {
+            throw 'The frozen lockfile does not match the qualified candidate.'
+          }
+          if ((Get-Content .node-version -Raw).Trim() -cne '26.14.0') {
+            throw 'The checked-in Node version does not match the runtime pin.'
+          }
+          "POCKET_CANDIDATE=$candidate" >> $env:GITHUB_ENV
+          Write-Host "Exact production tree $tree"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26.14.0
+          package-manager-cache: false
+      - name: Frozen install and dependency audits
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location $env:POCKET_CANDIDATE
+          $npm = if ($IsWindows) { 'npm.cmd' } else { 'npm' }
+          if ((node --version) -cne 'v26.14.0' -or (& $npm --version) -cne '11.21.3') {
+            throw 'The hosted runtime does not match Node 26.14.0 and npm 11.21.3.'
+          }
+          & $npm ci --no-audit
+          & $npm audit --audit-level=low
+          & $npm audit --omit=dev --audit-level=low
+      - name: Linux lint, tests and build
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cd "$POCKET_CANDIDATE"
+          ./run.sh verify
+      - name: Windows lint, tests and build
+        if: runner.os == 'Windows'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location $env:POCKET_CANDIDATE
+          npm.cmd run lint -- --max-warnings=0
+          npm.cmd test
+          npm.cmd run build
+      - name: Linux Chromium browser tests
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cd "$POCKET_CANDIDATE"
+          npm exec --no -- playwright install --with-deps chromium
+          ./run.sh browser --workers=1 --trace=off
+      - name: Confirm the manifest and lockfile remained byte-identical
+        if: always() && env.POCKET_CANDIDATE != ''
+        run: |
+          Set-Location $env:POCKET_CANDIDATE
+          if ((Get-FileHash package.json -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:EXPECTED_MANIFEST) {
+            throw 'Verification changed package.json.'
+          }
+          if ((Get-FileHash package-lock.json -Algorithm SHA256).Hash.ToLowerInvariant() -cne $env:EXPECTED_LOCK) {
+            throw 'Verification changed package-lock.json.'
+          }
