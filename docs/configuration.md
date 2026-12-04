@@ -6,8 +6,9 @@ Use the Node.js version in [`.node-version`](../.node-version) to match
 [GitHub Actions](../.github/workflows/verify.yml) and the
 [Netlify build](../netlify.toml). Netlify reads the version file from the
 build base, which defaults to the repository root. The pinned release is
-the tested runtime for the release gate. The lockfile requires at least
-Node 22.13.0 within the Node 22 line.
+the tested runtime for the release gate. Use the npm bundled with that
+release. The lockfile supports Node 22.13.0 and later 22.x releases, or Node
+24.0.0 and later.
 
 [`package.json`](../package.json) declares package ranges, including KaTeX
 `^0.19.0`. `npm ci` installs the locked versions.
