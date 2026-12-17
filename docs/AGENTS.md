@@ -17,14 +17,16 @@ Comprehensive project documentation for Spin — The Active Inference Pocket Lab
 | `architecture.md` | Providers, routes, lazy `MODULE_STREAMS`, registry data flow |
 | `design-system.md` | Tokens, typography, touch targets, accessibility |
 | `modules-guide.md` | Triple streams, `quiz` / `glossary` registry, expansion |
+| `api/README.md` | Interface index for navigation, component contracts, and browser persistence |
 | `api-reference.md` | Props and exports mirroring source |
+| `manuscript/README.md` | Pinned technical manuscript build and [figure sources](manuscript/assets/README.md) |
 | `testing.md` | Native and browser verification commands |
 | `configuration.md` | Vite, scripts, deployment, `public/` PWA assets |
 | `logging.md` | `[ComponentName]` prefixes and logger usage |
 
 ## Maintenance
 
-- After adding components, contexts, or data exports: update `api-reference.md`.
+- After changing components, contexts, or data exports, update `api-reference.md` with props, defaults, provider requirements, and fallback behavior.
 - Keep the commands in `testing.md` aligned with `run.sh` and the CI workflow. The test runners report current totals.
 - After routing or provider changes: update `architecture.md` and `configuration.md` as needed.
 - Keep `modules-guide.md` aligned with `src/data/modules.js` and `src/pages/ModulePage.jsx`.

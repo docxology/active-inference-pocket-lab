@@ -16,7 +16,7 @@ npm ci
 
 Open `http://localhost:5173` in a browser. The default `./run.sh` also runs
 the Vitest suite before launching. For a production preview with the offline
-worker, use `./run.sh preview` and open `http://localhost:4173`.
+worker, use `./run.sh preview` to build and serve the production bundle, then open `http://localhost:4173`.
 
 ## Guides
 
@@ -27,7 +27,7 @@ worker, use `./run.sh preview` and open `http://localhost:4173`.
 | [Configuration](configuration.md) | Runtime versions, scripts, local storage, offline bundle, and deployment |
 | [Testing](testing.md) | Lint, build, Vitest checks, and Playwright browser verification |
 | [Design system](design-system.md) | Tokens, layout, motion, and access |
-| [API reference](api-reference.md) | Components, contexts, and helpers |
+| [Interface index](api/README.md) | Browser routes, component contracts, local storage, and offline behavior |
 | [Logging](logging.md) | Diagnostic logging and prefixes |
 | [Philosophy](philosophy.md) | Design commitments traced to the original brief |
 | [The Seed](initial-pocket-lab-prompt.md) | Original creative brief, preserved as written |

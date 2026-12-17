@@ -64,7 +64,8 @@ Complete props/exports reference for Spin components, contexts, and data.
 
 **Path**: `src/components/layout/StreamSwitcher.jsx`
 
-No props. Reads `activeStream` from `AppContext` and renders tab bar.
+No props. Render under `AppProvider`. Reads `activeStream` and calls
+`setStream` through `useApp`, which throws without its provider.
 
 ---
 
@@ -140,7 +141,10 @@ Renders `Link` to `/glossary#glossaryKey`.
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `moduleId` | number | Loads `getModuleById(moduleId).quiz` |
+| `moduleId` | number | Existing registry module ID. The component reads the module title and passes its questions to `Quiz`. |
+
+Render under `ActivityBankProvider` as required by `Quiz`. The caller must
+provide a known module ID; the component dereferences the registry result.
 
 ---
 
