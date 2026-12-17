@@ -5,7 +5,7 @@ interactives, browser continuity, and verification. This directory is the
 canonical manuscript source. The checked-in diagram has an editable
 Graphviz source and a caption and alt-text registry under [assets](assets/).
 
-To regenerate the image, run this command from the repository root.
+To regenerate the image, install Graphviz and run this command from the repository root.
 
 ```bash
 dot -Tpng docs/manuscript/assets/learning-continuity.dot -o docs/manuscript/assets/learning-continuity.png
@@ -39,7 +39,8 @@ uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/ac
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/active-inference-pocket-lab
 ```
 
-In the Spin checkout, inspect `output/pdf/active-inference-pocket-lab_combined.pdf`
+After rendering, return to the Spin checkout with `cd "$spin_checkout"`. Inspect
+`output/pdf/active-inference-pocket-lab_combined.pdf`
 for the six sections, resolved bibliography, and continuity diagram.
 `output/reports/validation_report.md` records the validation verdict.
 `output/reports/rendered_provenance.json` records the source and output bindings.
