@@ -4,11 +4,13 @@ See the [architecture overview diagram](assets/architecture-overview.svg) for
 the original visual map and the [technical manuscript](manuscript/README.md)
 for the continuity and verification walkthrough.
 
-Spin's system architecture for the Active Inference Pocket Lab.
+Spin's system architecture for the Active Inference Pocket Lab. See
+[the dependency manifest](../package.json) for ranges and
+[the lockfile](../package-lock.json) for the resolved versions.
 
 ## Technology Stack
 
-| Layer | Technology | Version | Purpose |
+| Layer | Technology | Major version | Purpose |
 | --- | --- | --- | --- |
 | Framework | React | 19 | Component-based UI |
 | Build | Vite | 8 | Fast dev server + build |
@@ -147,6 +149,20 @@ Providers initialize storage when mounted, validate legacy JSON by field, and re
 
 `useStreamProgress` records measured time while the stream is mounted, visible and unpaused, once per completion. Estimates in the catalog remain planning estimates. Reduced motion, visibility and pause state suspend continuous canvas/SVG animations through `useAnimationEnabled`; manual grid steps remain available.
 
-`AppShell` provides a skip link, route focus/scroll restoration, route error recovery, and `PwaStatus`. Stream tabs support arrow keys/Home/End. Drawers are portaled above navigation, isolate the app with `inert`, contain keyboard focus, close on Escape, lock scrolling, and return focus to the opener. Scrollable equations are keyboard focusable.
+[AppShell](../src/components/layout/AppShell.jsx) provides a skip link, route focus/scroll restoration, route error recovery, and `PwaStatus`. [Stream tabs](../src/components/layout/StreamSwitcher.jsx) support arrow keys/Home/End. [Drawers](../src/components/layout/Drawer.jsx) are portaled above navigation, isolate the app with `inert`, contain keyboard focus, close on Escape, lock scrolling, and return focus to the opener. [Scrollable equations](../src/components/interactive/MathBlock.jsx) are keyboard focusable. The [drawer tests](../src/__tests__/components/Drawer.test.jsx), [continuity tests](../src/__tests__/components/LearningContinuity.test.jsx), and [browser scenarios](../tests/browser/app.spec.js) exercise these behaviors.
 
-The Gaussian utility computes the full expected log likelihood, including posterior variance. Module 1 uses an explicit Gaussian generative model and posterior KL gap. DataFitter and GridWorld identify their simplified scoring rules rather than presenting them as marginal evidence or full POMDP inference.
+[Gaussian helpers](../src/utils/activeInference.js) take means and positive
+finite precisions (inverse variances). The free-energy helper includes the
+posterior variance in the expected log likelihood. The one-step categorical
+helper uses likelihood and transition matrices, current state beliefs, and
+log preferences for observations. It projects the next-state and observation
+beliefs, then sums ambiguity and risk. The
+[numerical tests](../src/__tests__/utils/activeInference.test.js) exercise
+these contracts.
+
+[DataFitter](../src/components/interactive/DataFitter.jsx) scores a fit by
+subtracting a KL regularizer from mean log likelihood. Its score is a
+teaching diagnostic. [GridWorld](../src/components/interactive/GridWorld.jsx)
+compares single moves using weighted goal distance and an unexplored-cell
+bonus, picks the lowest score, and displays softmax weights separately.
+These model boundaries are covered in the [interface reference](api-reference.md#active-inference-helpers).

@@ -13,6 +13,8 @@ release. The package engine range accepts Node 22.13.0 and later 22.x releases, 
 [`package.json`](../package.json) declares package ranges, including KaTeX
 `^0.19.0`. `npm ci` installs the locked versions.
 
+Selected workflows from [`run.sh`](../run.sh) and [`package.json`](../package.json):
+
 | Command | Behavior |
 | --- | --- |
 | `./run.sh` | Install missing dependencies, test, and start the development server |
