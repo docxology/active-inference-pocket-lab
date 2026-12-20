@@ -22,7 +22,7 @@ surface colors through the `data-high-contrast` setting on `<html>`.
 | Pulse | `--color-pulse` | `#FF6B6B` | `rgba(255, 107, 107, 0.25)` |
 | Vision | `--color-vision` | `#7C6BFF` | `rgba(124, 107, 255, 0.25)` |
 | Core | `--color-core` | `#4ECDC4` | `rgba(78, 205, 196, 0.25)` |
-| Hearth | `--color-hearth` | `#FFB86B` | `rgba(255, 184, 107, 0.3)` |
+| Hearth | `--color-hearth` | `#FFB86B` | `--color-accent-glow` (`rgba(255, 184, 107, 0.25)`) |
 | Pause | `--color-pause` | `#B8A9E8` | — |
 
 ### Text
