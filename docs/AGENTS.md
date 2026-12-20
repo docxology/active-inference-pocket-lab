@@ -19,6 +19,7 @@ Comprehensive project documentation for Spin — The Active Inference Pocket Lab
 | `modules-guide.md` | Triple streams, `quiz` / `glossary` registry, expansion |
 | `api/README.md` | Interface index for navigation, component contracts, and browser persistence |
 | `api-reference.md` | Props and exports mirroring source |
+| [Architecture assets](assets/README.md) | Retained architecture diagram and its scope |
 | `manuscript/README.md` | Pinned technical manuscript build and [figure sources](manuscript/assets/README.md) |
 | `testing.md` | Native and browser verification commands |
 | `configuration.md` | Vite, scripts, deployment, `public/` PWA assets |
@@ -29,5 +30,6 @@ Comprehensive project documentation for Spin — The Active Inference Pocket Lab
 - After changing components, contexts, or data exports, update `api-reference.md` with props, defaults, provider requirements, and fallback behavior.
 - Keep the commands in `testing.md` aligned with `run.sh` and the CI workflow. The test runners report current totals.
 - After routing or provider changes: update `architecture.md` and `configuration.md` as needed.
+- Follow the [manuscript guidance](manuscript/AGENTS.md) for the bibliography and figure registry. Maintain the [architecture assets](assets/AGENTS.md) with the architecture guide.
 - Keep `modules-guide.md` aligned with `src/data/modules.js` and `src/pages/ModulePage.jsx`.
 - Never edit the Seed body; link to other docs for “current Spin” instead.

@@ -79,21 +79,33 @@ Matches [`src/App.jsx`](../src/App.jsx):
 
 ## State Management
 
-### AppContext (persisted to localStorage)
-- `activeStream` — `'pulse' | 'vision' | 'core'`
-- `currentModule` — active module ID
-- `moduleProgress` — `{ [moduleId]: { pulse: 0-100, vision: 0-100, core: 0-100 } }`
-- Computed: `getModuleProgress()`, `getOverallProgress()`
-- **Key**: `spin_module_progress`
+### AppContext
+
+[AppContext](../src/contexts/AppContext.jsx) exposes `activeStream`
+(`pulse`, `vision`, or `core`) and `currentModuleId` (a module ID or
+`null`). The mounted provider keeps those values and `currentPositions`
+in memory. The latter stores live step indices by module and stream for
+explicit pause.
+
+| Persisted state | Contents |
+| --- | --- |
+| `moduleProgress` | Completion percentages keyed by module ID and stream. Updates are clamped to 0–100 and preserve earned completion. |
+| `streamPositions` | Automatically saved step indices keyed by module ID and stream. The learning-position hook bounds a restored index to the current stream's beats. |
+| `streamChoices` | Last selected stream for each module. |
+
+`getModuleProgress(moduleId)` averages the three stream percentages.
+`getOverallProgress()` averages across the module registry. See the
+[context reference](api-reference.md#appcontext) for actions and
+[configuration](configuration.md#browser-storage) for the complete storage
+inventory.
 
 ### ActivityBankContext (persisted to localStorage)
 - `isPaused` — boolean
-- `bookmark` — `{ moduleId, stream, position } | null`
+- `bookmark` — `{ moduleId, stream, position, timestamp } | null`. The pause flow supplies the current step index for `position`.
 - `sessions` — activity records array
 - `totalMinutes` — cumulative active time
 - `currentStreak` — consecutive day count
 - Quiz completion recording where applicable
-- **Key**: `spin_activity_bank`
 
 ### SettingsContext (persisted to localStorage)
 
@@ -102,7 +114,6 @@ Matches [`src/App.jsx`](../src/App.jsx):
 - `reducedMotion`, `haptics`, `sound`, `highContrast`, `fontScale`, `defaultStream`, `autoBookmark`, `showMathByDefault`
 - `set(patch)`, `reset()`
 - Applies `--font-scale` and `data-*` attributes on `document.documentElement`
-- **Key**: `spin_settings`
 
 ## Module Architecture
 
@@ -132,7 +143,7 @@ Stream components are registered in `ModulePage.jsx` via the `MODULE_STREAMS` ma
 
 ## Learning continuity and accessibility
 
-Providers initialize storage when mounted, validate legacy JSON by field, and report storage errors while keeping the in-memory lab usable. Completion percentages are monotonic; step positions and last selected streams are stored separately, so revisiting material does not erase earned completion. `useLearningPosition` restores a bounded step index and honors automatic bookmarks. Live positions are tracked in memory even when automatic persistence is disabled. Explicit pause always saves the current step; resume restores the saved stream and clears pause state. Sliders and simulation parameters restart when their stream remounts; bookmarks preserve the narrative step rather than every sandbox variable.
+Providers initialize storage when mounted, validate legacy JSON by field, and report storage errors while keeping the in-memory lab usable. Completion percentages are monotonic; step positions and last selected streams are stored separately, so revisiting material does not erase earned completion. `useLearningPosition` restores a bounded step index and honors automatic bookmarks. Live positions are tracked in memory even when automatic persistence is disabled. Pausing from a module bookmarks its step, and saves a numeric step index even when automatic bookmarking is off. Resuming from the pause page restores the bookmarked stream and clears pause state. Sliders and simulation parameters restart when their stream remounts; bookmarks preserve the narrative step rather than every sandbox variable.
 
 `useStreamProgress` records measured time while the stream is mounted, visible and unpaused, once per completion. Estimates in the catalog remain planning estimates. Reduced motion, visibility and pause state suspend continuous canvas/SVG animations through `useAnimationEnabled`; manual grid steps remain available.
 

@@ -1,39 +1,43 @@
 # Design System
 
-Spin's visual language, defined through CSS custom properties in `src/styles/design-tokens.css`.
+Spin's visual language, defined through CSS custom properties in [design-tokens.css](../src/styles/design-tokens.css).
 
 ## Color Palette
+
+The tables show the default theme. High contrast overrides text and selected
+surface colors through the `data-high-contrast` setting on `<html>`.
 
 ### Background
 | Token | Value | Usage |
 | --- | --- | --- |
 | `--color-bg-primary` | `#0D0F14` | Main background |
-| `--color-bg-secondary` | `#161921` | Card backgrounds |
-| `--color-bg-tertiary` | `#1E2233` | Elevated surfaces |
-| `--color-bg-elevated` | `#232839` | Highest elevation |
+| `--color-bg-secondary` | `#151821` | Card backgrounds |
+| `--color-bg-tertiary` | `#1C2030` | Elevated surfaces |
+| `--color-bg-surface` | `#232839` | Surface backgrounds |
+| `--color-bg-elevated` | `#2A3048` | Highest elevation |
 
 ### Stream Colors
 | Stream | Token | Value | Glow |
 | --- | --- | --- | --- |
-| Pulse | `--color-pulse` | `#FF6B6B` | `rgba(255, 107, 107, 0.3)` |
-| Vision | `--color-vision` | `#7C6BFF` | `rgba(124, 107, 255, 0.3)` |
-| Core | `--color-core` | `#4ECDC4` | `rgba(78, 205, 196, 0.3)` |
+| Pulse | `--color-pulse` | `#FF6B6B` | `rgba(255, 107, 107, 0.25)` |
+| Vision | `--color-vision` | `#7C6BFF` | `rgba(124, 107, 255, 0.25)` |
+| Core | `--color-core` | `#4ECDC4` | `rgba(78, 205, 196, 0.25)` |
 | Hearth | `--color-hearth` | `#FFB86B` | `rgba(255, 184, 107, 0.3)` |
 | Pause | `--color-pause` | `#B8A9E8` | — |
 
 ### Text
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--color-text-primary` | `#F0ECE2` | Headings, emphasis |
-| `--color-text-secondary` | `#B8B0A0` | Body text |
-| `--color-text-muted` | `#7A7468` | Labels, hints |
+| `--color-text-primary` | `#F0EDE6` | Headings, emphasis |
+| `--color-text-secondary` | `#A8A3B8` | Body text |
+| `--color-text-muted` | `#A8A3B8` | Labels, hints |
 | `--color-text-inverse` | `#0D0F14` | Text on light backgrounds |
 
 ### Semantic
 | Token | Value | Usage |
 | --- | --- | --- |
-| `--color-success` | `#4ECDC4` | Positive feedback |
-| `--color-warning` | `#FFB86B` | Caution |
+| `--color-success` | `#6BCB77` | Positive feedback |
+| `--color-warning` | `#FFD93D` | Caution |
 | `--color-error` | `#FF6B6B` | Error / high surprise |
 | `--color-accent` | `#FFB86B` | Call-to-action accent |
 
@@ -53,20 +57,20 @@ Spin's visual language, defined through CSS custom properties in `src/styles/des
 | `--font-size-sm` | 0.875rem (14px) | Secondary text |
 | `--font-size-base` | 1rem (16px) | Body text |
 | `--font-size-lg` | 1.125rem (18px) | Large body |
-| `--font-size-xl` | 1.25rem (20px) | Section headings |
-| `--font-size-2xl` | 1.5rem (24px) | Page headings |
-| `--font-size-3xl` | 2rem (32px) | Hero headings |
-| `--font-size-4xl` | 2.5rem (40px) | Display text |
+| `--font-size-xl` | 1.375rem (22px) | Section headings |
+| `--font-size-2xl` | 1.75rem (28px) | Page headings |
+| `--font-size-3xl` | 2.25rem (36px) | Hero headings |
+| `--font-size-4xl` | 3rem (48px) | Display text |
 
 ### Font Weights
 | Token | Weight |
 | --- | --- |
-| `--font-weight-regular` | 400 |
+| `--font-weight-normal` | 400 |
 | `--font-weight-medium` | 500 |
 | `--font-weight-semibold` | 600 |
 | `--font-weight-bold` | 700 |
 
-## Spacing (8px grid)
+## Spacing scale
 
 | Token | Value | px |
 | --- | --- | --- |
@@ -76,9 +80,10 @@ Spin's visual language, defined through CSS custom properties in `src/styles/des
 | `--space-4` | 1rem | 16 |
 | `--space-5` | 1.5rem | 24 |
 | `--space-6` | 2rem | 32 |
+| `--space-7` | 2.5rem | 40 |
 | `--space-8` | 3rem | 48 |
 | `--space-10` | 4rem | 64 |
-| `--space-12` | 6rem | 96 |
+| `--space-12` | 5rem | 80 |
 
 ## Touch Targets
 
@@ -91,41 +96,41 @@ Spin's visual language, defined through CSS custom properties in `src/styles/des
 
 | Token | Value |
 | --- | --- |
-| `--radius-sm` | 4px |
-| `--radius-md` | 8px |
-| `--radius-lg` | 12px |
-| `--radius-xl` | 16px |
+| `--radius-sm` | 8px |
+| `--radius-md` | 12px |
+| `--radius-lg` | 16px |
+| `--radius-xl` | 24px |
 | `--radius-full` | 9999px |
 
 ## Gradients
 
 | Token | Colors |
 | --- | --- |
-| `--gradient-pulse` | Pulse red to warm orange |
-| `--gradient-vision` | Vision purple to blue |
-| `--gradient-core` | Core teal to cyan |
+| `--gradient-pulse` | Pulse red to its lighter red accent |
+| `--gradient-vision` | Vision purple to its lighter purple accent |
+| `--gradient-core` | Core teal to its lighter teal accent |
 | `--gradient-spin` | Full spectrum (pulse → vision → core → hearth) |
 
 ## Glassmorphism
 
-The `.glass` utility class provides:
+The `.glass` utility in [global.css](../src/styles/global.css) uses a translucent surface and a blurred backdrop.
 ```css
-background: rgba(30, 34, 51, 0.6);
-backdrop-filter: blur(20px);
-border: 1px solid rgba(255, 255, 255, 0.05);
+background: rgba(35, 40, 57, 0.6);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border: 1px solid rgba(255, 255, 255, 0.06);
 border-radius: var(--radius-lg);
 ```
 
-## Animations
+## Motion
 
-| Name | Duration | Usage |
-| --- | --- | --- |
-| `fadeIn` | 0.3s | Content entrance |
-| `spin` | 8s | Logo rotation |
-| `pulse` | 2s | Breathing glow |
-| `breathe` | 4s | Slow scale pulsation |
-
-All animations respect `prefers-reduced-motion: reduce`.
+[Global CSS](../src/styles/global.css) defines the `fadeIn`, `spin`,
+`pulse`, and `breathe` keyframes. Durations come from the rule or component
+that uses a keyframe. Theme transition tokens specify 150 ms (fast), 250 ms
+(normal), 400 ms (slow), and 500 ms (spring). The stylesheet shortens CSS
+animation and transition durations for reduced motion, and
+[`useAnimationEnabled`](../src/utils/useAnimationEnabled.js) gates
+continuous simulation animation.
 
 ## Accessibility
 
