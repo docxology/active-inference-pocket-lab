@@ -32,6 +32,8 @@ routes, learning streams, and shared components. See the
 
 **Path**: `src/components/interactive/MathBlock.jsx`
 
+Requires `SettingsProvider`.
+
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `latex` | string | — | **yes** | LaTeX expression to render |
