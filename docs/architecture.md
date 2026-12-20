@@ -95,7 +95,7 @@ explicit pause.
 
 `getModuleProgress(moduleId)` averages the three stream percentages.
 `getOverallProgress()` averages across the module registry. See the
-[context reference](api-reference.md#appcontext) for actions and
+[context reference](api-reference.md#useapp) for actions and
 [configuration](configuration.md#browser-storage) for the complete storage
 inventory.
 
