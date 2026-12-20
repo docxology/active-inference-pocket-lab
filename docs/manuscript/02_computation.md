@@ -5,9 +5,10 @@ finite means and finite positive precisions $\pi=1/\sigma^2$. Multiplying
 two factors adds their precisions and gives the precision-weighted mean
 $(\pi_1\mu_1+\pi_2\mu_2)/(\pi_1+\pi_2)$. The product helper floors the
 denominator at $10^{-12}$ for numerical stability and returns the
-unfloored precision sum. The density, KL, and free-energy helpers share
+unfloored precision sum. The log-density, KL, and free-energy helpers share
 the Gaussian parameter checks. Invalid parameters raise `RangeError`.
-The density helper applies the same error rule to nonfinite observations.
+The log-density helper `gaussianLogPdf` applies the same error rule to
+nonfinite observations. See the [numerical helper signatures](../api-reference.md#active-inference-helpers).
 [Gaussian implementation](../../src/utils/activeInference.js) [@spin-source; @parr2022].
 
 For a prior over state $s$ and a Gaussian observation $o$ centered on
@@ -28,8 +29,8 @@ observation belief $q_o=Aq'$. It returns both predictions, ambiguity
 sum. Callers supply valid inputs. DataFitter uses a separate teaching
 score of mean log likelihood minus a KL regularizer to a reference
 Gaussian. GridWorld minimizes weighted distance to the goal minus a
-weighted bonus for unexplored fog. It displays softmax weights and
-chooses the minimum-score action deterministically. [DataFitter](../../src/components/interactive/DataFitter.jsx)
+weighted bonus for unexplored fog. It displays softmax weights of the
+negated scores and chooses the minimum-score action deterministically. [DataFitter](../../src/components/interactive/DataFitter.jsx)
 and [GridWorld](../../src/components/interactive/GridWorld.jsx).
 
 The numerical unit tests check an exact product and compare free energy
