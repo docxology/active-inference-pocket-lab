@@ -7,11 +7,13 @@ Use the Node.js version in [`.node-version`](../.node-version) to match
 [Netlify build](../netlify.toml). Netlify reads the version file from the
 build base, which defaults to the repository root. The pinned release is
 the tested runtime for the release gate. Use the npm bundled with that
-release. The lockfile supports Node 22.13.0 and later 22.x releases, or Node
+release. The package engine range accepts Node 22.13.0 and later 22.x releases, or Node
 24.0.0 and later.
 
 [`package.json`](../package.json) declares package ranges, including KaTeX
 `^0.19.0`. `npm ci` installs the locked versions.
+
+Selected workflows from [`run.sh`](../run.sh) and [`package.json`](../package.json):
 
 | Command | Behavior |
 | --- | --- |
@@ -33,7 +35,9 @@ app requires no environment variables.
 a list of build assets. After a successful production worker install, the
 cache includes the shell and bundled lazy module chunks. A waiting worker
 can be activated through the update control. The worker retains one
-previous Spin cache to serve retired chunks for existing tabs.
+previous Spin cache to serve retired chunks for existing tabs. The
+[production browser scenarios](../tests/browser/app.spec.js) check an unopened
+module after going offline and loading a retired chunk after a worker update.
 
 Deploy `dist/` with a fallback to `index.html` for client-side routes.
 [`netlify.toml`](../netlify.toml) runs `./run.sh verify`, publishes
