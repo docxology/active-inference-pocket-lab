@@ -22,9 +22,9 @@ The 6 constitutional rules of Spin — The Active Inference Pocket Lab.
 
 **Implementation:**
 - Minimum 48×48px touch targets (`--touch-target-min`)
-- Generous spacing on 8px grid (`--space-1` through `--space-12`)
+- Generous spacing drawn from the [4px-based spacing scale](design-system.md#spacing-scale)
 - Maximum 3 sentences per screen in Pulse streams
-- `--font-size-lg` (18px) for body text, never smaller than 14px
+- Prefer `--font-size-lg` (18px at the default scale) for primary learning copy. The [global body default](../src/styles/global.css) is `--font-size-base` (16px), with smaller tokens for labels and captions.
 - **Epistemic generosity**: Glossary links and end-of-module retrieval quizzes make uncertainty and recall explicit; learners see *what* to know and *how* to check themselves, without shame or speed pressure.
 
 ---
