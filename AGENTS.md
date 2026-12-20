@@ -7,7 +7,7 @@ Mobile-first React web app for learning Active Inference through interactive mod
 with the Triple-Stream Architecture (Pulse / Vision / Core).
 
 ### Genesis
-The project originates from a single creative brief: `docs/initial-pocket-lab-prompt.md` (the "Seed"). This document defines the constitutional narrative, the 6 rules, the Triple-Stream Architecture, and the Module 1 prototype mandate. It is preserved exactly as-written and must never be modified. All design and architectural decisions should be validated against this founding document.
+The project originates from a single creative brief: `docs/initial-pocket-lab-prompt.md` (the "Seed"). The Seed sets out the constitutional narrative, core philosophy, technical requirements, Triple-Stream Architecture, and the Module 1 prototype mandate. The [design philosophy](docs/philosophy.md) organizes those principles into six rules. It is preserved exactly as-written and must never be modified. All design and architectural decisions should be validated against this founding document.
 
 ### Tech Stack
 - React 19 + Vite 8
@@ -42,5 +42,5 @@ The project originates from a single creative brief: `docs/initial-pocket-lab-pr
 - Console logs use `[ComponentName]` prefix
 - CSS uses design tokens from `design-tokens.css` (never inline colors/sizes)
 - Touch targets minimum 48×48px
-- No mocks in tests — use real methods only
-- **Verification**: Always extensively test changes via `npm test` and browser verification before committing.
+- Exercise real implementations and storage. Use `vi.fn()` for callback assertions where needed.
+- **Verification**: Run `./run.sh verify` for lint, unit tests, and the production build. Run `./run.sh browser` for the production browser checks. Use `./run.sh test` to run Vitest on its own. See [testing](docs/testing.md) for setup.

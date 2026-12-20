@@ -1,10 +1,7 @@
 # Logging
 
-Logging conventions and component prefixes for Spin.
-
-## Convention
-
-All logging in Spin is routed through the central `src/utils/logger.js` utility, which provides a **bracketed component prefix** and enables test-environment silencing.
+Spin uses bracketed component names in the browser console. Use
+[`createLogger(name)`](../src/utils/logger.js) for new structured messages.
 
 ```js
 import { createLogger } from '../utils/logger';
@@ -13,79 +10,27 @@ const log = createLogger('ComponentName');
 log.debug('Loaded', data);
 ```
 
-This convention enables:
-- Quick identification of log sources in browser DevTools
-- Centralized filtering by log level (`debug`, `info`, `warn`, `error`)
-- Automatic history collection (when enabled)
-- Clean test output (suppressed by default in tests)
+`configureLogger({ level, collect })` sets the level threshold and enables or
+disables in-memory collection. The default threshold is `info` and collection
+starts disabled. `createLogger` provides `debug`, `info`, `warn`, and
+`error`. Collected entries include an ISO timestamp, component, level and
+message. History retains up to 500 entries. Use `getLogHistory()` to
+read the entries and `clearLogHistory()` to empty them.
 
-## Component Log Prefixes
+## Existing console sources
 
-| Component | Prefix | Example Events |
+| Source | Prefix | Events |
 | --- | --- | --- |
-| AppContext | `[AppContext]` | Stream switched, module set, progress updated |
-| ActivityBank | `[ActivityBank]` | Pause, resume, bookmark set/clear, persist, restore |
-| PulseStream | `[PulseStream]` | First interaction, step advance, module complete |
-| VisionStream | `[VisionStream]` | Exploration threshold reached |
-| CoreStream | `[CoreStream]` | Sandbox explored |
-| InferenceSlider | `[InferenceSlider]` | Value change (label + value) |
-| ModulePage | `[ModulePage]` | Module entered (ID + title) |
-| Settings | `[Settings]` | Load/persist failures (via `console.warn`) |
+| [App state](../src/contexts/AppContext.jsx) | `[AppContext]` | Stream selection, module selection, progress updates, and storage-clear failures |
+| [Module page](../src/pages/ModulePage.jsx) | `[ModulePage]` | Entering a module |
+| [Inference slider](../src/components/interactive/InferenceSlider.jsx) | `[InferenceSlider]` | Changed value, with label and unit |
+| Module 1 streams | `[PulseStream]`, `[VisionStream]`, `[CoreStream]` | Interaction, completion, and exploration events |
+| [Storage helpers](../src/utils/persistence.js) | `[Persistence]` | Failed reads and writes, including the affected storage key |
 
-`GlossaryLink` does not emit structured logs; navigation is visible in the router.
-
-## State Change Logging
-
-### AppContext
-```
-[AppContext] Stream switched to: vision
-[AppContext] Module set to: 1
-[AppContext] Progress updated: module=1, stream=pulse, progress=100
-```
-
-### ActivityBankContext
-```
-[ActivityBank] Restored persisted state { sessionCount: 2, isPaused: false }
-[ActivityBank] User pausing — bookmarking state
-[ActivityBank] User resuming from pause
-[ActivityBank] Bookmark set: { moduleId: 1, stream: 'pulse', position: 'step-2' }
-[ActivityBank] Activity recorded: module=1, stream=pulse, minutes=5
-[ActivityBank] Failed to load persisted state: <error>
-[ActivityBank] Failed to persist state: <error>
-```
-
-### Module Streams
-```
-[PulseStream] First interaction — threshold crossed
-[PulseStream] Advanced to step 2
-[PulseStream] Module 1 Pulse complete!
-[VisionStream] Exploration threshold reached — reward!
-[CoreStream] User explored the sandbox
-```
-
-### Components
-```
-[InferenceSlider] "Prior Belief" → 73
-[ModulePage] Entered Module 1: The First Orbit
-```
-
-## Error Handling
-
-Context providers use try/catch around localStorage operations:
-```js
-try {
-  localStorage.setItem('spin_activity_bank', JSON.stringify(state));
-} catch (error) {
-  console.error('[ActivityBank] Failed to persist state:', error);
-}
-```
-
-## Adding Logging
-
-When creating new components:
-1. Use the `[ComponentName]` prefix consistently
-2. Log state changes, user interactions, and error boundaries
-3. Log at appropriate levels:
-   - `console.log` — State changes, user interactions
-   - `console.warn` — Recoverable issues
-   - `console.error` — Failures, caught exceptions
+These messages use the browser console directly, outside the structured
+logger's threshold and history. For example, the persistence helpers warn
+when localStorage fails and let providers retain their in-memory state.
+[ActivityBankContext](../src/contexts/ActivityBankContext.jsx) stores a
+bookmark with module, stream, step position, and timestamp through those
+helpers. See [architecture](architecture.md#state-management) for the
+bookmark and progress contracts.
