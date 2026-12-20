@@ -1,14 +1,45 @@
 # Numerical interactives
 
-The Gaussian helper models beliefs through means and precisions. Combining
-independent Gaussian factors adds the precisions and weights the factor
-means by their precision. Stream interactions use this arithmetic to show
-how prior confidence and observation confidence affect the posterior.
-Separate helpers compute Gaussian variational free energy and a categorical
-expected free-energy step [@spin-source; @parr2022].
+The Gaussian examples use ordinary univariate normal distributions with
+finite means and finite positive precisions $\pi=1/\sigma^2$. Multiplying
+two factors adds their precisions and gives the precision-weighted mean
+$(\pi_1\mu_1+\pi_2\mu_2)/(\pi_1+\pi_2)$. The product helper floors the
+denominator at $10^{-12}$ for numerical stability and returns the
+unfloored precision sum. The density, KL, and free-energy helpers share
+the Gaussian parameter checks. Invalid parameters raise `RangeError`.
+The density helper applies the same error rule to nonfinite observations.
+[Gaussian implementation](../../src/utils/activeInference.js) [@spin-source; @parr2022].
 
-The tests exercise the numerical functions directly. For the Gaussian
-model they compare free energy with the sum of negative log evidence
-and the divergence from the exact posterior. A test also checks behavior
-on invalid precision. Equation checks parse authored JSX math strings with
-KaTeX. These checks address the implemented examples and their presentation.
+For a prior over state $s$ and a Gaussian observation $o$ centered on
+$s$ with precision $\pi_o$, the free-energy helper returns $F$, KL to the
+prior, and expected log likelihood. For an approximate posterior $q$
+with mean $\mu_q$ and precision $\pi_q$, it computes
+$F=\mathrm{KL}(q\Vert p(s))-\mathbb{E}_q[\log p(o\mid s)]$.
+The expectation is the log likelihood at $\mu_q$ minus
+$\pi_o/(2\pi_q)$, the contribution of posterior variance.
+
+The categorical calculation scores one specified action. It assumes a
+normalized state belief, column-normalized likelihood and transition
+matrices of compatible dimensions, and finite observation log
+preferences. The helper projects next-state belief $q'=Bq$ and
+observation belief $q_o=Aq'$. It returns both predictions, ambiguity
+(the expected entropy of the likelihood columns under $q'$), risk
+(the KL from $q_o$ to the softmax of the log preferences), and their
+sum. Callers supply valid inputs. DataFitter uses a separate teaching
+score of mean log likelihood minus a KL regularizer to a reference
+Gaussian. GridWorld minimizes weighted distance to the goal minus a
+weighted bonus for unexplored fog. It displays softmax weights and
+chooses the minimum-score action deterministically. [DataFitter](../../src/components/interactive/DataFitter.jsx)
+and [GridWorld](../../src/components/interactive/GridWorld.jsx).
+
+The numerical unit tests check an exact product and compare free energy
+to negative log evidence at the posterior, then compare their difference
+to the posterior KL away from the optimum. Both comparisons use Vitest's
+ten-digit closeness check. The tests reject zero, negative, NaN, and
+infinite precision. The categorical fixture has deterministic transitions
+and observations with uniform preferences. It checks the two predicted
+distributions and zero ambiguity exactly and checks the total against
+$\log 2$ using the default closeness precision.
+[Numerical tests](../../src/__tests__/utils/activeInference.test.js).
+A separate test renders literal JSX equation attributes with KaTeX and
+checks escaping. [Equation tests](../../src/__tests__/modules/equations.test.js).
