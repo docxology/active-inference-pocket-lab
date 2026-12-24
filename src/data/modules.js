@@ -38,6 +38,7 @@
  * @property {string} firstAction
  * @property {string[]} outcomes - Learning outcomes ("You'll be able to …").
  * @property {string[]} glossary - Keys into glossary.js that apply here.
+ * @property {string[]} tags - Topic labels used by the catalog filter and search.
  * @property {number} estMinutes - Approximate time to complete all three streams.
  * @property {number} difficulty - 1 (easy) to 5 (deep).
  * @property {Object} streams
@@ -66,6 +67,7 @@ const modules = [
       'Read the Free Energy bound F ≥ −ln p(o) in plain English.',
     ],
     glossary: ['prior', 'observation', 'surprise', 'freeEnergy', 'generativeModel'],
+    tags: ['Foundations', 'Prediction', 'Free Energy'],
     estMinutes: 12,
     difficulty: 1,
     streams: {
@@ -151,6 +153,7 @@ const modules = [
       'Explain precision-weighted prediction errors.',
     ],
     glossary: ['bayes', 'posterior', 'likelihood', 'precision', 'predictiveCoding'],
+    tags: ['Foundations', 'Perception', 'Mathematics'],
     estMinutes: 14,
     difficulty: 2,
     streams: {
@@ -233,6 +236,7 @@ const modules = [
       'Explain why action and perception both minimize free energy.',
     ],
     glossary: ['variationalInference', 'freeEnergy', 'kl', 'entropy', 'attractor'],
+    tags: ['Free Energy', 'Perception', 'Action'],
     estMinutes: 14,
     difficulty: 3,
     streams: {
@@ -318,6 +322,7 @@ const modules = [
       'Assemble priors, likelihoods, and transitions into a working model.',
     ],
     glossary: ['generativeModel', 'hierarchical', 'likelihood', 'prior', 'transition'],
+    tags: ['Models', 'Perception'],
     estMinutes: 16,
     difficulty: 3,
     streams: {
@@ -398,6 +403,7 @@ const modules = [
       'Identify prediction and error units in a simple circuit.',
     ],
     glossary: ['messagePassing', 'beliefPropagation', 'predictiveCoding', 'precision'],
+    tags: ['Neuroscience', 'Models', 'Perception'],
     estMinutes: 16,
     difficulty: 3,
     streams: {
@@ -473,6 +479,7 @@ const modules = [
       'Debug a mis-specified model by inspecting each ingredient.',
     ],
     glossary: ['matrixA', 'matrixB', 'matrixC', 'matrixD', 'policy', 'expectedFreeEnergy'],
+    tags: ['Models', 'Planning', 'Action'],
     estMinutes: 16,
     difficulty: 4,
     streams: {
@@ -548,6 +555,7 @@ const modules = [
       'Explain why curiosity falls out of the math for free.',
     ],
     glossary: ['pomdp', 'expectedFreeEnergy', 'policy', 'ambiguity', 'risk'],
+    tags: ['Models', 'Planning', 'Free Energy'],
     estMinutes: 18,
     difficulty: 4,
     streams: {
@@ -627,6 +635,7 @@ const modules = [
       'Describe motor action as suppression of proprioceptive prediction errors.',
     ],
     glossary: ['generalizedCoordinates', 'langevin', 'gradientFlow', 'proprioception'],
+    tags: ['Dynamics', 'Action', 'Mathematics'],
     estMinutes: 18,
     difficulty: 5,
     streams: {
@@ -711,6 +720,7 @@ const modules = [
       'Fit a toy DCM-style model to simulated data.',
     ],
     glossary: ['modelEvidence', 'bayesFactor', 'variationalLaplace', 'bms'],
+    tags: ['Models', 'Evidence', 'Mathematics'],
     estMinutes: 18,
     difficulty: 4,
     streams: {
@@ -790,6 +800,7 @@ const modules = [
       'Articulate one open question that matters to you.',
     ],
     glossary: ['markovBlanket', 'selfEvidence', 'culturalNiche', 'enactivism'],
+    tags: ['Foundations', 'Philosophy', 'Neuroscience'],
     estMinutes: 20,
     difficulty: 5,
     streams: {

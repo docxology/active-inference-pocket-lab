@@ -12,7 +12,7 @@ Manages the Triple-Stream Architecture state and module progress.
 | Field | Type | Description |
 | --- | --- | --- |
 | `activeStream` | `'pulse' \| 'vision' \| 'core'` | Currently selected stream |
-| `currentModule` | `number \| null` | Active module ID |
+| `currentModuleId` | `number \| null` | Active module ID |
 | `moduleProgress` | `object` | Per-module, per-stream progress (0-100) |
 
 **Actions:**
@@ -35,10 +35,14 @@ Manages the "Seasonal Rhythms" philosophy — pause, resume, bookmarks, session 
 | --- | --- | --- |
 | `isPaused` | boolean | Whether the user is in "planned pause" |
 | `pausedAt` | string \| null | ISO timestamp of pause start |
-| `bookmark` | object \| null | `{ moduleId, stream, position }` |
+| `bookmark` | object \| null | `{ moduleId, stream, position, timestamp }` |
 | `sessions` | array | Completed session records |
 | `totalMinutes` | number | Cumulative active minutes |
 | `currentStreak` | number | Consecutive day streak |
+| `lastActiveDate` | string \| null | Local date of the latest session |
+| `quizzesPassed` | number | Passed module quizzes, deduped by `quizKey` |
+| `passedQuizKeys` | string[] | Stable quiz ids already counted toward `quizzesPassed` |
+| `goodQuestions` | array | Saved Hearth questions, `{ text, moduleId, timestamp }` |
 
 **Actions:**
 | Function | Parameters | Description |
@@ -48,5 +52,8 @@ Manages the "Seasonal Rhythms" philosophy — pause, resume, bookmarks, session 
 | `setBookmark(moduleId, stream, position)` | number, string, string | Save current position |
 | `clearBookmark()` | — | Remove bookmark |
 | `recordActivity(moduleId, stream, minutes)` | number, string, number | Log activity session |
+| `recordQuiz(passed, quizKey)` | boolean, string? | Count a passed quiz once per stable `quizKey` |
+| `addGoodQuestion(text, moduleId)` | string, number? | Save a trimmed Hearth question |
+| `resetAll()` | — | Clear stored activity state |
 
 **Persistence:** All state persists to `localStorage` under key `spin_activity_bank`.

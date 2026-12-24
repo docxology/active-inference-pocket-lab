@@ -106,6 +106,7 @@ No props. Render under `AppProvider`. Reads `activeStream` and calls
 | `questions` | `Array<{ prompt, options, correctIndex, explanation }>` | — | MCQ items (registry shape) |
 | `onComplete` | `(score, total) => void` | — | Called after submit |
 | `title` | string | `'Retrieval'` | Section `aria-label` |
+| `moduleId` | number | — | Registered module ID; dedupes passed quizzes as `module-<id>` and tags saved questions |
 
 Requires `ActivityBankProvider` (uses `recordQuiz`).
 
@@ -258,13 +259,14 @@ const {
   currentStreak,  // number
   lastActiveDate, // YYYY-MM-DD string or null
   quizzesPassed,  // number
+  passedQuizKeys, // string[] — stable quiz ids already counted toward quizzesPassed
   goodQuestions,  // Array<{ text, moduleId, timestamp }>
   pause,          // () => void
   resume,         // () => void
   setBookmark,    // (moduleId, stream, position) => void
   clearBookmark,  // () => void
   recordActivity, // (moduleId, stream, durationMinutes) => void
-  recordQuiz,     // (passed) => void
+  recordQuiz,     // (passed, quizKey) => void
   addGoodQuestion, // (text, moduleId) => void
   resetAll,       // () => void
 } = useActivityBank();
@@ -309,8 +311,8 @@ Provides safe wrappers around the `navigator.vibrate` API with graceful degradat
 | `isHapticSupported` | `() => boolean` | Reports whether vibration is available |
 | `hapticLight` | `() => void` | 10ms tap (slider interactions) |
 | `hapticMedium` | `() => void` | 25ms tap (step advances) |
-| `hapticSuccess` | `() => void` | `[20, 50, 20]` pattern (module complete) |
-| `hapticReward` | `() => void` | `[30, 50, 30, 50, 50]` pattern (easter egg) |
+| `hapticSuccess` | `() => void` | `[15, 50, 30, 50, 15]` pattern (module complete) |
+| `hapticReward` | `() => void` | `[10, 30, 20, 30, 40, 30, 20]` pattern (easter egg) |
 
 ---
 
