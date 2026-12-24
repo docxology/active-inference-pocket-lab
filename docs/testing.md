@@ -28,6 +28,13 @@ for callback assertions.
 - [Module registry](../src/__tests__/data/modules.test.js) and
   [equation checks](../src/__tests__/modules/equations.test.js) verify quiz
   and glossary metadata and parse the source equations with KaTeX.
+- [Quiz and Hearth](../src/__tests__/components/Quiz.test.jsx) and
+  [Activity Bank](../src/__tests__/contexts/ActivityBank.test.jsx) checks cover
+  distinct-quiz pass deduplication and good-question capture.
+- [BeliefChart](../src/__tests__/components/BeliefChart.test.jsx),
+  [ConceptMap](../src/__tests__/components/ConceptMap.test.jsx), and
+  [module call sites](../src/__tests__/modules/moduleStreams.test.js) guard
+  canvas fill styling, bounded concept-node motion, and interactive prop usage.
 
 ## Browser checks
 

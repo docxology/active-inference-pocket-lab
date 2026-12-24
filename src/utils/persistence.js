@@ -93,6 +93,13 @@ export function normalizeActivity(value, defaults) {
         )
         .slice(-200)
     : [];
+  const passedQuizKeys = Array.isArray(value.passedQuizKeys)
+    ? [
+        ...new Set(
+          value.passedQuizKeys.filter((key) => typeof key === 'string' && key.trim() !== ''),
+        ),
+      ].slice(0, 100)
+    : [];
   const goodQuestions = Array.isArray(value.goodQuestions)
     ? value.goodQuestions
         .filter(
@@ -116,6 +123,7 @@ export function normalizeActivity(value, defaults) {
     ...defaults,
     sessions,
     goodQuestions,
+    passedQuizKeys,
     bookmark,
     isPaused: value.isPaused === true,
     pausedAt: validDate(value.pausedAt) ? value.pausedAt : null,

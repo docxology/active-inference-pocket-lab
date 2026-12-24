@@ -6,38 +6,11 @@
  *
  * @module components/interactive/ConceptMap
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getGlossaryEntry } from '../../data/glossary';
 import './ConceptMap.css';
 import { useAnimationEnabled } from '../../utils/useAnimationEnabled';
-
-/**
- * Node seed positions arranged by module affiliation (lightly clustered).
- */
-const NODES = [
-  { id: 'prior', x: 60, y: 60, mod: 1 },
-  { id: 'posterior', x: 120, y: 40, mod: 2 },
-  { id: 'likelihood', x: 180, y: 60, mod: 2 },
-  { id: 'surprise', x: 240, y: 40, mod: 1 },
-  { id: 'freeEnergy', x: 160, y: 140, mod: 3 },
-  { id: 'kl', x: 80, y: 170, mod: 3 },
-  { id: 'entropy', x: 240, y: 170, mod: 3 },
-  { id: 'generativeModel', x: 60, y: 230, mod: 4 },
-  { id: 'hierarchical', x: 160, y: 230, mod: 4 },
-  { id: 'precision', x: 260, y: 230, mod: 4 },
-  { id: 'predictiveCoding', x: 110, y: 300, mod: 5 },
-  { id: 'messagePassing', x: 210, y: 300, mod: 5 },
-  { id: 'matrixA', x: 60, y: 360, mod: 6 },
-  { id: 'matrixB', x: 160, y: 360, mod: 6 },
-  { id: 'expectedFreeEnergy', x: 260, y: 360, mod: 6 },
-  { id: 'pomdp', x: 120, y: 420, mod: 7 },
-  { id: 'policy', x: 220, y: 420, mod: 7 },
-  { id: 'generalizedCoordinates', x: 60, y: 480, mod: 8 },
-  { id: 'gradientFlow', x: 170, y: 480, mod: 8 },
-  { id: 'modelEvidence', x: 270, y: 480, mod: 9 },
-  { id: 'markovBlanket', x: 120, y: 540, mod: 10 },
-  { id: 'selfEvidence', x: 220, y: 540, mod: 10 },
-];
+import { CONCEPT_NODES as NODES, conceptNodePositions } from '../../utils/conceptMap';
 
 const EDGES = [
   ['prior', 'posterior'],
@@ -84,29 +57,26 @@ export default function ConceptMap() {
   const animationEnabled = useAnimationEnabled();
   const svgRef = useRef(null);
   const [selected, setSelected] = useState(null);
-  const [positions, setPositions] = useState(NODES);
+  const [tick, setTick] = useState(0);
 
   // Very-light force simulation — just enough springiness to feel alive.
   useEffect(() => {
     if (!animationEnabled) return;
     let raf;
     let t = 0;
-    function tick() {
+    function frame() {
       t += 1;
-      if (t % 4 === 0) {
-        setPositions((prev) =>
-          prev.map((n) => ({
-            ...n,
-            x: n.x + Math.sin(t * 0.01 + n.y * 0.02) * 0.2,
-            y: n.y + Math.cos(t * 0.01 + n.x * 0.02) * 0.2,
-          })),
-        );
-      }
-      raf = requestAnimationFrame(tick);
+      if (t % 4 === 0) setTick(t);
+      raf = requestAnimationFrame(frame);
     }
-    raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
   }, [animationEnabled]);
+
+  const positions = useMemo(
+    () => (animationEnabled && tick > 0 ? conceptNodePositions(tick) : NODES),
+    [animationEnabled, tick],
+  );
 
   const nodeMap = Object.fromEntries(positions.map((n) => [n.id, n]));
   const selNode = selected ? nodeMap[selected] : null;

@@ -26,3 +26,31 @@ describe('Module stream bundles', () => {
     });
   }
 });
+
+const moduleSources = import.meta.glob('../../modules/**/*.jsx', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const FREE_ENERGY_FIELD_PROPS = ['attractorX', 'attractorY', 'noise', 'spread', 'size', 'running'];
+
+describe('FreeEnergyField call sites', () => {
+  it('only pass documented props', () => {
+    const sources = Object.entries(moduleSources).filter(([, source]) =>
+      source.includes('<FreeEnergyField'),
+    );
+    expect(sources.length).toBeGreaterThan(0);
+
+    for (const [path, source] of sources) {
+      const tags = [...source.matchAll(/<FreeEnergyField\b([^>]*)\/?>/g)];
+      for (const [, attributes] of tags) {
+        const props = [...attributes.matchAll(/\b([A-Za-z_][\w-]*)\s*=/g)].map((match) => match[1]);
+        expect(
+          props.filter((prop) => !FREE_ENERGY_FIELD_PROPS.includes(prop)),
+          `${path} passes undocumented FreeEnergyField props`,
+        ).toEqual([]);
+      }
+    }
+  });
+});

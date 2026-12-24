@@ -9,7 +9,7 @@ and selected unit and integration checks.
 ```
 __tests__/
 ├── App.test.jsx
-├── components/     InferenceSlider, StreamSwitcher, Quiz
+├── components/     InferenceSlider, StreamSwitcher, Quiz, BeliefChart, ConceptMap
 ├── contexts/       AppContext, ActivityBank
 ├── data/           modules.test.js (registry, quiz, glossary keys)
 ├── modules/        Module1Pulse, moduleStreams (all 10 bundles)

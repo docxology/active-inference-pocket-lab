@@ -15,6 +15,7 @@ const defaults = {
   pausedAt: null,
   totalMinutes: 0,
   quizzesPassed: 0,
+  passedQuizKeys: [],
 };
 
 describe('device state validation', () => {
@@ -79,5 +80,14 @@ describe('device state validation', () => {
     );
     expect(result.sessions).toEqual([valid]);
     expect(result.totalMinutes).toBe(1.5);
+  });
+  it('keeps unique passed quiz keys and rejects malformed entries', () => {
+    const result = normalizeActivity(
+      {
+        passedQuizKeys: ['module-1', 'module-1', '', 42, null, 'module-2'],
+      },
+      defaults,
+    );
+    expect(result.passedQuizKeys).toEqual(['module-1', 'module-2']);
   });
 });
