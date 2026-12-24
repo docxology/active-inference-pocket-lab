@@ -107,4 +107,19 @@ describe('Module Registry', () => {
       });
     }
   });
+
+  it('each module exposes non-empty topic tags with cross-module topics', () => {
+    const topics = new Set();
+    for (const mod of modules) {
+      expect(mod.tags, `module ${mod.id}`).toBeDefined();
+      expect(Array.isArray(mod.tags), `module ${mod.id}`).toBe(true);
+      expect(mod.tags.length, `module ${mod.id}`).toBeGreaterThan(0);
+      mod.tags.forEach((tag) => {
+        expect(typeof tag).toBe('string');
+        expect(tag.length).toBeGreaterThan(0);
+        topics.add(tag);
+      });
+    }
+    expect(topics.size).toBeGreaterThan(3);
+  });
 });

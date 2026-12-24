@@ -117,4 +117,45 @@ describe('Quiz', () => {
     const badge = screen.getByText('Good Question').closest('.hearth-page__badge');
     expect(badge).toHaveClass('earned');
   });
+
+  it('clears the good-question confirmation and input on retake and avoids duplicates', () => {
+    const { quiz } = getModuleById(1);
+    render(
+      <ActivityBankProvider>
+        <Quiz questions={quiz} title="Retrieval" moduleId={1} />
+      </ActivityBankProvider>,
+    );
+
+    answerCorrectly(quiz);
+    fireEvent.click(screen.getByRole('button', { name: 'Check my thinking' }));
+    fireEvent.change(screen.getByLabelText('Was there a question that unlocked something?'), {
+      target: { value: 'What makes a prior useful?' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Keep question' }));
+    expect(screen.getByText('Saved to your Hearth.')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    answerCorrectly(quiz);
+    fireEvent.click(screen.getByRole('button', { name: 'Check my thinking' }));
+
+    expect(screen.queryByText('Saved to your Hearth.')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Was there a question that unlocked something?')).toHaveValue('');
+
+    fireEvent.change(screen.getByLabelText('Was there a question that unlocked something?'), {
+      target: { value: 'What makes a prior useful?' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Keep question' }));
+    expect(JSON.parse(localStorage.getItem('spin_activity_bank')).goodQuestions).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    answerCorrectly(quiz);
+    fireEvent.click(screen.getByRole('button', { name: 'Check my thinking' }));
+    fireEvent.change(screen.getByLabelText('Was there a question that unlocked something?'), {
+      target: { value: 'How does precision shape beliefs?' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Keep question' }));
+
+    expect(screen.getByText('Saved to your Hearth.')).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('spin_activity_bank')).goodQuestions).toHaveLength(2);
+  });
 });

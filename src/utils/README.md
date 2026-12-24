@@ -4,10 +4,14 @@ Shared utility modules for Spin.
 
 ## Modules
 
-| Module  | File         | Purpose                                                 |
-| ------- | ------------ | ------------------------------------------------------- |
-| Haptics | `haptics.js` | Vibration API wrapper with 4 intensity patterns         |
-| Logger  | `logger.js`  | Configurable structured logging with component prefixes |
+| Module           | File                     | Purpose                                                        |
+| ---------------- | ------------------------ | -------------------------------------------------------------- |
+| Haptics          | `haptics.js`             | Vibration and optional completion-sound wrapper                |
+| Logger           | `logger.js`              | Configurable structured logging with component prefixes        |
+| Persistence      | `persistence.js`         | Safe device-local JSON reads/writes and record normalizers     |
+| Active Inference | `activeInference.js`     | Gaussian, categorical, and landscape teaching calculations     |
+| Concept Map      | `conceptMap.js`          | Concept-node data and animated node positions                  |
+| Animation Gate   | `useAnimationEnabled.js` | Visibility, reduced-motion, and pause awareness for animations |
 
 ## Haptic Patterns
 

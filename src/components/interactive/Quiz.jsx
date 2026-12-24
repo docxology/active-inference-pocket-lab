@@ -33,7 +33,7 @@ export default function Quiz({ questions, onComplete, title = 'Retrieval', modul
   const [goodQuestion, setGoodQuestion] = useState('');
   const [questionSaved, setQuestionSaved] = useState(false);
   const questionInputId = useId();
-  const { recordQuiz, addGoodQuestion } = useActivityBank();
+  const { recordQuiz, addGoodQuestion, goodQuestions } = useActivityBank();
 
   const score = useMemo(
     () => answers.reduce((s, a, i) => s + (a === questions[i].correctIndex ? 1 : 0), 0),
@@ -65,7 +65,10 @@ export default function Quiz({ questions, onComplete, title = 'Retrieval', modul
     event.preventDefault();
     const text = goodQuestion.trim();
     if (!text) return;
-    addGoodQuestion(text, moduleId);
+    const duplicate = goodQuestions.some(
+      (q) => q.text === text && (q.moduleId ?? null) === (moduleId ?? null),
+    );
+    if (!duplicate) addGoodQuestion(text, moduleId);
     setGoodQuestion('');
     setQuestionSaved(true);
   };
@@ -73,6 +76,8 @@ export default function Quiz({ questions, onComplete, title = 'Retrieval', modul
   const handleReset = () => {
     setAnswers(Array(questions.length).fill(null));
     setSubmitted(false);
+    setGoodQuestion('');
+    setQuestionSaved(false);
   };
 
   return (
