@@ -13,5 +13,5 @@ import { getModuleById } from '../../data/modules';
  */
 export default function ModuleRetrievalQuiz({ moduleId }) {
   const mod = getModuleById(moduleId);
-  return <Quiz questions={mod.quiz} title={`${mod.title} — retrieval`} />;
+  return <Quiz questions={mod.quiz} title={`${mod.title} — retrieval`} moduleId={moduleId} />;
 }

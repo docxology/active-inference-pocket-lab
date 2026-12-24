@@ -21,4 +21,10 @@ describe('actual JSX equation text', () => {
       }
     });
   }
+
+  it('uses a normalized conditional prior in the Module 10 free-energy identity', () => {
+    const source = sources['../../modules/module10/CoreStream.jsx'];
+    expect(source).toContain('p(s\\mid\\phi)');
+    expect(source).not.toContain('p(s,\\phi)');
+  });
 });

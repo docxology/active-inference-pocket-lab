@@ -60,7 +60,7 @@ export default function PulseStream() {
           </p>
         </>
       ),
-      interactive: <FreeEnergyField x={-1} y={1} spread={1} />,
+      interactive: <FreeEnergyField attractorX={0.2} attractorY={0.8} spread={1} />,
     },
   ];
   return (

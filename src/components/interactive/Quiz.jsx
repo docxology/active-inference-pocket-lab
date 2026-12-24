@@ -7,7 +7,7 @@
  *
  * @module components/interactive/Quiz
  */
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { hapticLight, hapticSuccess } from '../../utils/haptics';
 import { useActivityBank } from '../../contexts/ActivityBankContext';
@@ -18,6 +18,7 @@ import './Quiz.css';
  * @property {Array<{prompt:string, options:string[], correctIndex:number, explanation:string}>} questions
  * @property {(score: number, total: number) => void} [onComplete]
  * @property {string} [title]
+ * @property {number} [moduleId] - stable module id used to dedupe quiz passes
  */
 
 /**
@@ -26,10 +27,13 @@ import './Quiz.css';
  * @param {QuizProps} props
  * @returns {JSX.Element}
  */
-export default function Quiz({ questions, onComplete, title = 'Retrieval' }) {
+export default function Quiz({ questions, onComplete, title = 'Retrieval', moduleId }) {
   const [answers, setAnswers] = useState(() => Array(questions.length).fill(null));
   const [submitted, setSubmitted] = useState(false);
-  const { recordQuiz } = useActivityBank();
+  const [goodQuestion, setGoodQuestion] = useState('');
+  const [questionSaved, setQuestionSaved] = useState(false);
+  const questionInputId = useId();
+  const { recordQuiz, addGoodQuestion } = useActivityBank();
 
   const score = useMemo(
     () => answers.reduce((s, a, i) => s + (a === questions[i].correctIndex ? 1 : 0), 0),
@@ -53,8 +57,17 @@ export default function Quiz({ questions, onComplete, title = 'Retrieval' }) {
     setSubmitted(true);
     hapticSuccess();
     const didPass = score >= Math.ceil(questions.length * 0.66);
-    recordQuiz(didPass);
+    recordQuiz(didPass, moduleId != null ? `module-${moduleId}` : undefined);
     onComplete?.(score, questions.length);
+  };
+
+  const handleSaveQuestion = (event) => {
+    event.preventDefault();
+    const text = goodQuestion.trim();
+    if (!text) return;
+    addGoodQuestion(text, moduleId);
+    setGoodQuestion('');
+    setQuestionSaved(true);
   };
 
   const handleReset = () => {
@@ -143,6 +156,36 @@ export default function Quiz({ questions, onComplete, title = 'Retrieval' }) {
           </div>
         )}
       </div>
+
+      {submitted && (
+        <form className="quiz__question-form" onSubmit={handleSaveQuestion}>
+          <label className="quiz__question-label" htmlFor={questionInputId}>
+            Was there a question that unlocked something?
+          </label>
+          <p className="quiz__question-desc">Keep it on your Hearth.</p>
+          <div className="quiz__question-row">
+            <input
+              id={questionInputId}
+              className="quiz__question-input"
+              type="text"
+              value={goodQuestion}
+              onChange={(event) => {
+                setGoodQuestion(event.target.value);
+                setQuestionSaved(false);
+              }}
+              placeholder="Type the question you want to keep"
+            />
+            <button className="quiz__question-save" type="submit" disabled={!goodQuestion.trim()}>
+              Keep question
+            </button>
+          </div>
+          {questionSaved && (
+            <p className="quiz__question-saved" role="status">
+              Saved to your Hearth.
+            </p>
+          )}
+        </form>
+      )}
     </section>
   );
 }

@@ -47,6 +47,7 @@ const defaultState = {
   bookmark: null, // { moduleId, stream, position, timestamp }
   totalMinutes: 0,
   quizzesPassed: 0,
+  passedQuizKeys: [], // stable quiz ids already counted toward quizzesPassed
   goodQuestions: [], // user-curated prompts — they make the Hearth warmer
 };
 
@@ -73,8 +74,15 @@ function activityReducer(state, action) {
     case ACTIONS.CLEAR_BOOKMARK:
       return { ...state, bookmark: null };
     case ACTIONS.RECORD_QUIZ: {
-      const passed = action.payload.passed ? 1 : 0;
-      return { ...state, quizzesPassed: state.quizzesPassed + passed };
+      if (!action.payload.passed) return state;
+      const quizKey = action.payload.quizKey;
+      if (!quizKey) return { ...state, quizzesPassed: state.quizzesPassed + 1 };
+      if (state.passedQuizKeys.includes(quizKey)) return state;
+      return {
+        ...state,
+        quizzesPassed: state.quizzesPassed + 1,
+        passedQuizKeys: [...state.passedQuizKeys, quizKey],
+      };
     }
     case ACTIONS.RECORD_QUESTION:
       return {
@@ -165,8 +173,11 @@ export function ActivityBankProvider({ children }) {
     dispatch({ type: ACTIONS.BOOKMARK, payload: { moduleId, stream, position } });
   }, []);
   const clearBookmark = useCallback(() => dispatch({ type: ACTIONS.CLEAR_BOOKMARK }), []);
-  const recordQuiz = useCallback((passed) => {
-    dispatch({ type: ACTIONS.RECORD_QUIZ, payload: { passed } });
+  const recordQuiz = useCallback((passed, quizKey) => {
+    dispatch({
+      type: ACTIONS.RECORD_QUIZ,
+      payload: { passed, quizKey: typeof quizKey === 'string' && quizKey ? quizKey : null },
+    });
   }, []);
   const addGoodQuestion = useCallback((text, moduleId) => {
     if (typeof text !== 'string' || !text.trim()) return;
