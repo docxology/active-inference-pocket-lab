@@ -1,14 +1,8 @@
-# Pocket Lab interfaces
+# API reference — active-inference-pocket-lab
 
-Spin is a browser application. Its maintained contracts are routes, components,
-registry records, and device-local state.
+Spin is a browser application. Its public interfaces are routes, React components, learning-stream records, and device-local persistence rather than a Python or Node package API.
 
-| Surface | Source and documentation |
-| --- | --- |
-| Browser navigation and provider order | [Router and provider tree](../../src/App.jsx) · [Architecture](../architecture.md) |
-| Component props, contexts, and utilities | [API reference](../api-reference.md) |
-| Module IDs, streams, quizzes, and glossary records | [Registry implementation](../../src/data/modules.js) · [Modules guide](../modules-guide.md) |
-| Local persistence and offline continuity | [Persistence implementation](../../src/utils/persistence.js) · [Continuity API](../api-reference.md#continuity-and-offline-apis) |
-
-The [configuration guide](../configuration.md) covers Vite, deployment, and
-the production offline worker.
+- [index.md](index.md) — interface map and entry points.
+- [../api-reference.md](../api-reference.md) — component props, contexts, and utility contracts.
+- [../modules-guide.md](../modules-guide.md) — module registry conventions.
+- [../configuration.md](../configuration.md) — Vite, deployment, and offline-worker configuration.

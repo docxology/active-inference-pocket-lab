@@ -32,3 +32,11 @@ worker, use `./run.sh preview` to build and serve the production bundle, then op
 | [Philosophy](philosophy.md) | Design commitments traced to the original brief |
 | [The Seed](initial-pocket-lab-prompt.md) | Original creative brief, preserved as written |
 | [Technical manuscript](manuscript/README.md) | Software architecture and evidence, with a pinned render command |
+
+## Repository-standard documentation
+
+- [Documentation index](documentation-index.md) — complete index of documents under `docs/`.
+- [Repository standard](repository-standard.md) — the docxology public-repository standard followed here.
+- [Verification](verification.md) — exact reproducible verification commands and what they prove.
+- Guides: [getting started](guides/getting-started.md), [testing](guides/testing.md), [manuscript rendering](guides/manuscript-rendering.md), [versioning and releases](guides/versioning-and-releases.md).
+- [Manuscript](manuscript/README.md) · [API reference](api/README.md) · [Release notes v0.1.0](releases/v0.1.0.md)

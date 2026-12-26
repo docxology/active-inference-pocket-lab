@@ -1,6 +1,7 @@
 paper:
   title: "Spin: The Active Inference Pocket Lab"
   subtitle: "Curriculum structure, browser continuity, and verification"
+  version: "0.1.0"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -23,3 +24,6 @@ render:
     slides: false
     docx: false
     epub: false
+
+# Canonical ordered manuscript sections (docxology public-repository standard).
+files: ["00_abstract.md", "01_curriculum.md", "02_computation.md", "03_continuity.md", "04_verification.md", "99_references.md"]

@@ -37,3 +37,7 @@ playwright-report/
 
 # Local manuscript outputs
 /output/
+
+# Python standard-check caches
+__pycache__/
+*.pyc
