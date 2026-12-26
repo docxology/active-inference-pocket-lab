@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "SoftwareSourceCode",
+  "author": {
+    "@id": "https://orcid.org/0000-0001-6232-9096",
+    "@type": "Person",
+    "name": "Daniel Ari Friedman"
+  },
+  "codeRepository": "https://github.com/docxology/active-inference-pocket-lab",
+  "datePublished": "2026-12-25",
+  "description": "Mobile-first interactive laboratory for learning Active Inference through the Triple-Stream Architecture.",
+  "license": "MIT",
+  "name": "Spin \u2014 The Active Inference Pocket Lab",
+  "version": "0.1.0"
+}

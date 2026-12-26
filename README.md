@@ -11,3 +11,7 @@ Pezzulo, and Friston's *Active Inference*.
 
 [Verification workflow](https://github.com/docxology/active-inference-pocket-lab/actions) ·
 [MIT License](LICENSE) · [Software citation](CITATION.cff)
+
+## Testing
+
+Run the test suite with the commands recorded in [docs/verification.md](docs/verification.md).
