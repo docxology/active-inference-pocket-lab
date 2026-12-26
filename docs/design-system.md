@@ -143,4 +143,4 @@ Checklist (aligned with [philosophy.md](philosophy.md) Rule 1 and [Settings](../
 - **Semantics**: Prefer `button` / landmarks / `aria-label` on sliders and stream tabs; Pulse/Vision steppers expose progress as tabs where applicable.
 - **Live regions**: Use `aria-live` sparingly for values that update during interaction (e.g. counters), not for static copy.
 
-Ongoing: run a dedicated screen-reader and keyboard pass as releases mature (tracked in root README TODO).
+Ongoing: run a dedicated screen-reader and keyboard pass as releases mature (tracked in [TODO.md](../../TODO.md)).
