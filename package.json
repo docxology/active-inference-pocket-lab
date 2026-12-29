@@ -1,7 +1,7 @@
 {
   "name": "spin-active-inference-pocket-lab",
   "private": true,
-  "version": "0.1.0",
+  "version": "2026.12.29",
   "description": "Spin \u2014 The Active Inference Pocket Lab. A mobile-first interactive laboratory for learning Active Inference through the Triple-Stream Architecture.",
   "type": "module",
   "scripts": {
