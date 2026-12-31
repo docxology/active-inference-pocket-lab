@@ -29,6 +29,43 @@ describe('numerical identities', () => {
       pi: precision / 2 + precision,
     });
   });
+  it.each([
+    ['exact cancellation', 5 * 2 ** 55, 3, -3 * 2 ** 55, 5, 0],
+    [
+      'subnormal weight',
+      Number.MAX_VALUE,
+      Number.MIN_VALUE,
+      0,
+      2,
+      (Number.MAX_VALUE * Number.MIN_VALUE) / 2,
+    ],
+    ['large mean and precision', Number.MAX_VALUE, 1.5, 0, Number.MAX_VALUE, 1.5],
+    ['rounding at the upper endpoint', -Number.MAX_VALUE, Number.MIN_VALUE, 1e-150, 1e250, 1e-150],
+    ['subnormal means', Number.MIN_VALUE, 1, 2 * Number.MIN_VALUE, 1, 2 * Number.MIN_VALUE],
+    [
+      'adjacent maximum means',
+      Number.MAX_VALUE,
+      0.25,
+      Number.MAX_VALUE - 2 ** 971,
+      0.375,
+      Number.MAX_VALUE - 2 ** 971,
+    ],
+    ['overflowing products', Number.MAX_VALUE, 1.5, -Number.MAX_VALUE, 1.5, 0],
+    ['unequal overflowing products', 13 * 2 ** 1020, 0.625, -10 * 2 ** 1020, 0.8125, 0],
+    // The original products are finite. Scaling them by two overflows only the first.
+    [
+      'one overflowing product',
+      1.6919464798704153e308,
+      17 / 32,
+      -Number.MAX_VALUE,
+      0.5,
+      (3 * 2 ** 970) / (33 / 32),
+    ],
+  ])('handles %s in both argument orders', (_, muA, piA, muB, piB, mu) => {
+    const expected = { mu, pi: piA + piB };
+    expect(gaussianProduct(muA, piA, muB, piB)).toEqual(expected);
+    expect(gaussianProduct(muB, piB, muA, piA)).toEqual(expected);
+  });
   it('makes free energy equal negative log evidence at the exact posterior', () => {
     const { mu, pi } = gaussianProduct(0, 1, 6, 2);
     const { F } = gaussianFreeEnergy(mu, pi, 6, 0, 1, 2);

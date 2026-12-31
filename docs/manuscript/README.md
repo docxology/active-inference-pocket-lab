@@ -2,13 +2,15 @@
 
 The numbered Markdown sections describe Spin's curriculum, numerical
 interactives, browser continuity, and verification. This directory is the
-canonical manuscript source. The checked-in diagram has an editable
-Graphviz source and a caption and alt-text registry under [assets](assets/).
+canonical manuscript source. The [diagram](figures/learning-continuity.png) uses a
+`figures/` path so the Markdown preview and the pinned renderer resolve the
+same image. The editable Graphviz source and the caption and alt-text
+registry live under [assets](assets/).
 
 To regenerate the image, install Graphviz and run this command from the repository root.
 
 ```bash
-dot -Tpng docs/manuscript/assets/learning-continuity.dot -o docs/manuscript/assets/learning-continuity.png
+dot -Tpng docs/manuscript/assets/learning-continuity.dot -o docs/manuscript/figures/learning-continuity.png
 ```
 
 ## Render and validate
@@ -27,7 +29,7 @@ From the root of the Spin checkout, run:
 spin_checkout="$(pwd -P)"
 renderer_checkout="$(mktemp -d)/template"
 mkdir -p output/figures
-cp docs/manuscript/assets/learning-continuity.png docs/manuscript/assets/figure_registry.json output/figures/
+cp docs/manuscript/figures/learning-continuity.png docs/manuscript/assets/figure_registry.json output/figures/
 
 git clone https://github.com/docxology/template.git "$renderer_checkout"
 git -C "$renderer_checkout" checkout --detach 87704feae0a4490ef7dad9c931d268e8c30273c2
