@@ -23,7 +23,8 @@ export const safeLog = (x) => Math.log(Math.max(x, 1e-12));
 
 /**
  * Product of two 1-D Gaussians, expressed in precision form.
- * Returns the posterior mean and precision.
+ * Returns the posterior mean and the sum of the precisions. The sum can
+ * be Infinity when the true precision exceeds the finite number range.
  * @param {number} muA
  * @param {number} piA - precision of A
  * @param {number} muB
@@ -34,8 +35,39 @@ export function gaussianProduct(muA, piA, muB, piB) {
   validateGaussian(muA, piA);
   validateGaussian(muB, piB);
   const pi = piA + piB;
-  const mu = (piA * muA + piB * muB) / Math.max(pi, 1e-12);
-  return { mu, pi };
+  if (muA === muB) return { mu: muA, pi };
+
+  // Use a common power of two so normal weights scale exactly. Add the
+  // products before dividing so opposite contributions can cancel.
+  const exponent = Math.min(1023, Math.floor(Math.log2(Math.max(piA, piB))));
+  const scale = 2 ** exponent;
+  const a = piA / scale;
+  const b = piB / scale;
+  const total = a + b;
+  const term = (mean, precision, weight) => {
+    if (scale <= 1 || weight >= 2 ** -1022) return mean * weight;
+    // A subnormal ratio can round to zero before a large mean restores it.
+    // Multiply first when safe. Otherwise divide the mean first.
+    return precision <= 1 ? (mean * precision) / scale : (mean / scale) * precision;
+  };
+  let mu = (term(muA, piA, a) + term(muB, piB, b)) / total;
+  if (!Number.isFinite(mu) && Math.sign(muA) * Math.sign(muB) < 0) {
+    // One or both products overflowed. Halving the weights makes each at
+    // most one. Add before dividing to retain cancellation and its residual.
+    mu = ((a / 2) * muA + (b / 2) * muB) / (total / 2);
+  }
+  if (mu >= Math.min(muA, muB) && mu <= Math.max(muA, muB)) return { mu, pi };
+
+  // Positive precisions put the result between the means. If rounding or
+  // overflow violates this bound, interpolate from the heavier endpoint.
+  // For an unrepresentable span the means have opposite signs, so their
+  // separately normalized contributions cannot overflow when added.
+  const anchor = piA >= piB ? muA : muB;
+  const span = (piA >= piB ? muB : muA) - anchor;
+  const fallback = Number.isFinite(span)
+    ? anchor + (Math.min(a, b) / total) * span
+    : (a / total) * muA + (b / total) * muB;
+  return { mu: fallback, pi };
 }
 
 /**

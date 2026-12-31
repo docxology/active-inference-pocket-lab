@@ -3,12 +3,21 @@
 The Gaussian examples use ordinary univariate normal distributions with
 finite means and finite positive precisions $\pi=1/\sigma^2$. Multiplying
 two factors adds their precisions and gives the precision-weighted mean
-$(\pi_1\mu_1+\pi_2\mu_2)/(\pi_1+\pi_2)$. The product helper floors the
-denominator at $10^{-12}$ for numerical stability and returns the
-unfloored precision sum. The log-density, KL, and free-energy helpers share
+$(\pi_1\mu_1+\pi_2\mu_2)/(\pi_1+\pi_2)$. The product helper scales
+the precisions by a common power of two before combining the means. It
+preserves small contributions when the weight alone would round to zero
+and halves both weights together if either of two opposing products
+overflows. This preserves cancellation before division. If rounding or
+overflow would put the result outside the interval between the means,
+the helper uses interpolation or normalized weights. The returned
+precision is the ordinary JavaScript sum.
+If that sum exceeds the finite range, it can be `Infinity` even when
+the mean is finite. Helpers that require finite precision reject it.
+
+The log-density, KL, and free-energy helpers share
 the Gaussian parameter checks. Invalid parameters raise `RangeError`.
 The log-density helper `gaussianLogPdf` applies the same error rule to
-nonfinite observations. See the [numerical helper signatures](../api-reference.md#active-inference-helpers).
+nonfinite observations. See the [numerical helper signatures](../../docs/api-reference.md#active-inference-helpers).
 [Gaussian implementation](../../src/utils/activeInference.js) [@spin-source; @parr2022].
 
 For a prior over state $s$ and a Gaussian observation $o$ centered on

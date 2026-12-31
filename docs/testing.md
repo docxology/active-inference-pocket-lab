@@ -22,7 +22,8 @@ storage, numerical functions, and rendered controls. `vi.fn()` is used
 for callback assertions.
 
 - [Numerical helpers](../src/__tests__/utils/activeInference.test.js)
-  check Gaussian identities, categorical expected free energy, and invalid inputs.
+  check Gaussian identities, extreme precisions, cancellation in both argument
+  orders, categorical expected free energy, and invalid inputs.
 - [Learning continuity](../src/__tests__/components/LearningContinuity.test.jsx)
   checks completion boundaries, saved steps, explicit pause, and math controls.
 - [Module registry](../src/__tests__/data/modules.test.js) and
