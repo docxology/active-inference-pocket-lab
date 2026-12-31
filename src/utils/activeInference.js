@@ -34,7 +34,12 @@ export function gaussianProduct(muA, piA, muB, piB) {
   validateGaussian(muA, piA);
   validateGaussian(muB, piB);
   const pi = piA + piB;
-  const mu = (piA * muA + piB * muB) / Math.max(pi, 1e-12);
+  // Scale the precisions before forming weights to avoid underflow or overflow.
+  const scale = Math.max(piA, piB);
+  const scaledA = piA / scale;
+  const scaledB = piB / scale;
+  const total = scaledA + scaledB;
+  const mu = muA === muB ? muA : (scaledA / total) * muA + (scaledB / total) * muB;
   return { mu, pi };
 }
 

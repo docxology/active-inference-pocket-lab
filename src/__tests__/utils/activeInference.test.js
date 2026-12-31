@@ -17,6 +17,18 @@ describe('numerical identities', () => {
   it('computes a precision-weighted Gaussian posterior', () => {
     expect(gaussianProduct(0, 1, 6, 2)).toEqual({ mu: 4, pi: 3 });
   });
+  it.each([1e-13, 1e308])('preserves a shared mean at precision %s', (precision) => {
+    expect(gaussianProduct(7, precision, 7, precision)).toEqual({
+      mu: 7,
+      pi: precision + precision,
+    });
+  });
+  it.each([1e-13, 1e308])('weights unequal means at precision scale %s', (precision) => {
+    expect(gaussianProduct(-4, precision / 2, 8, precision)).toEqual({
+      mu: 4,
+      pi: precision / 2 + precision,
+    });
+  });
   it('makes free energy equal negative log evidence at the exact posterior', () => {
     const { mu, pi } = gaussianProduct(0, 1, 6, 2);
     const { F } = gaussianFreeEnergy(mu, pi, 6, 0, 1, 2);
