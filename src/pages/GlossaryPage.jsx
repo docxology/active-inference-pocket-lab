@@ -5,12 +5,14 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useSettings } from '../contexts/SettingsContext';
 import { getAllGlossary } from '../data/glossary';
 import { getModuleBySlug } from '../data/modules';
 import './GlossaryPage.css';
 
 export default function GlossaryPage() {
   const location = useLocation();
+  const { motionReduced } = useSettings();
   const [query, setQuery] = useState('');
   const entries = useMemo(() => getAllGlossary(), []);
   const q = query.trim().toLowerCase();
@@ -40,9 +42,9 @@ export default function GlossaryPage() {
     if (!raw) return;
     const el = document.getElementById(raw);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: motionReduced ? 'instant' : 'smooth', block: 'start' });
     }
-  }, [location.hash, filtered]);
+  }, [location.hash, filtered, motionReduced]);
 
   return (
     <div className="page glossary-page">
