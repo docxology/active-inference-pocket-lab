@@ -7,8 +7,9 @@ Use the Node.js version in [`.node-version`](../.node-version) to match
 [Netlify build](../netlify.toml). Netlify reads the version file from the
 build base, which defaults to the repository root. The pinned release is
 the tested runtime for the release gate. Use the npm bundled with that
-release. The package engine range accepts Node 22.13.0 and later 22.x releases, or Node
-24.0.0 and later.
+release. The package engine range accepts Node 22.22.2 or later on the 22.x
+line, Node 24.15.0 or later on the 24.x line, or Node 26.0.0 and later. These
+ranges match the locked jsdom dependency.
 
 [`package.json`](../package.json) declares package ranges, including KaTeX
 `^0.19.0`. `npm ci` installs the locked versions.
