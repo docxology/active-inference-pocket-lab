@@ -174,6 +174,34 @@ test('settings affect stream entry, text size and math', async ({ page }) => {
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
+test('glossary anchors respect app and system reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => {
+    const scrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (options) {
+      if (this.id === 'generativeModel' && options?.behavior) {
+        this.dataset.scrollBehavior = options.behavior;
+      }
+      return scrollIntoView.call(this, options);
+    };
+  });
+
+  const anchor = page.locator('#generativeModel');
+  await page.goto('/glossary#generativeModel');
+  await expect(anchor).toHaveAttribute('data-scroll-behavior', 'smooth');
+
+  await page.goto('/settings');
+  await page.getByRole('checkbox', { name: 'Reduced motion' }).check();
+  await page.goto('/glossary#generativeModel');
+  await expect(anchor).toHaveAttribute('data-scroll-behavior', 'instant');
+
+  await page.goto('/settings');
+  await page.getByRole('checkbox', { name: 'Reduced motion' }).uncheck();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/glossary#generativeModel');
+  await expect(anchor).toHaveAttribute('data-scroll-behavior', 'instant');
+});
+
 test('explicit pause holds the live step with automatic bookmarking disabled', async ({ page }) => {
   await page.goto('/settings');
   await page.getByRole('checkbox', { name: 'Auto-bookmark' }).uncheck();
