@@ -47,8 +47,13 @@ check_node() {
   if ! command -v node &> /dev/null; then
     fail "Node.js is required but not found. Install from https://nodejs.org"
   fi
-  if ! node -e 'const [major,minor]=process.versions.node.split(".").map(Number);process.exit((major===22&&minor>=13)||major>=24?0:1)'; then
-    fail "Node.js 22.13+ on the 22 line, or 24+ required (found $(node -v))"
+  if ! node -e '
+    const [major, minor, patch] = process.versions.node.split(".").map(Number);
+    const node22 = major === 22 && (minor > 22 || (minor === 22 && patch >= 2));
+    const node24 = major === 24 && minor >= 15;
+    process.exit(node22 || node24 || major >= 26 ? 0 : 1);
+  '; then
+    fail "Node.js ^22.22.2, ^24.15.0, or >=26.0.0 required (found $(node -v))"
   fi
   ok "Node.js $(node -v)"
 }
